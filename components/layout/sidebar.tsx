@@ -22,6 +22,7 @@ const SIDEBAR_EXPANDED = 84;
 const SIDEBAR_COLLAPSED = 56;
 const LOGO_SRC = "/WSUTech-image-removebg-preview.png";
 const ACCOUNT_HREF = "/account";
+const COURSES_HREF = "/courses";
 
 type SidebarProps = {
   mainNav: NavItem[];
@@ -138,28 +139,41 @@ function NavLink({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const { accountOpen, toggleAccountOpen, setAccountOpen } = useSidebar();
+  const {
+    accountOpen,
+    coursesOpen,
+    toggleAccountOpen,
+    toggleCoursesOpen,
+    setAccountOpen,
+    setCoursesOpen,
+  } = useSidebar();
   const isAccount = item.href === ACCOUNT_HREF;
+  const isCourses = item.href === COURSES_HREF;
+  const trayOpen = accountOpen || coursesOpen;
 
   const active = isAccount
     ? accountOpen
-    : item.href === "/"
-      ? pathname === "/" && !accountOpen
-      : item.href === "/courses"
-        ? pathname.startsWith("/courses") && !accountOpen
-        : pathname.startsWith(item.href) && !accountOpen;
+    : isCourses
+      ? coursesOpen
+      : item.href === "/"
+        ? pathname === "/" && !trayOpen
+        : pathname.startsWith(item.href) && !trayOpen;
 
-  if (isAccount) {
+  if (isAccount || isCourses) {
+    const open = isAccount ? accountOpen : coursesOpen;
+    const toggle = isAccount ? toggleAccountOpen : toggleCoursesOpen;
+    const controls = isAccount ? "account-tray" : "courses-tray";
+
     const button = (
       <button
         type="button"
         onClick={() => {
-          toggleAccountOpen();
+          toggle();
           onNavigate?.();
         }}
         className={navItemClassName(collapsed, active)}
-        aria-expanded={accountOpen}
-        aria-controls="account-tray"
+        aria-expanded={open}
+        aria-controls={controls}
       >
         <NavItemContent item={item} collapsed={collapsed} active={active} />
       </button>
@@ -186,6 +200,7 @@ function NavLink({
       href={item.href}
       onClick={() => {
         setAccountOpen(false);
+        setCoursesOpen(false);
         onNavigate?.();
       }}
       className={navItemClassName(collapsed, active)}

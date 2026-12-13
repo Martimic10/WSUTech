@@ -1,0 +1,529 @@
+{
+  "slug": "rob-128",
+  "code": "ROB-128-001-13111",
+  "title": "Basic PLC",
+  "term": "Fall 2026",
+  "color": "#E11D48",
+  "nav": [
+    { "title": "Home", "href": "/courses/rob-128", "badge": null },
+    { "title": "IgniteAI Search", "href": "/courses/rob-128/search", "badge": null },
+    { "title": "Modules", "href": "/courses/rob-128/modules", "badge": null },
+    { "title": "Grades", "href": "/courses/rob-128/grades", "badge": 12 },
+    { "title": "Panopto Video", "href": "/courses/rob-128/panopto", "badge": null },
+    { "title": "Accredible", "href": "/courses/rob-128/accredible", "badge": null },
+    { "title": "Zoom", "href": "/courses/rob-128/zoom", "badge": null },
+    { "title": "Lucid (Whiteboard)", "href": "/courses/rob-128/lucid", "badge": null },
+    { "title": "Parchment Badges", "href": "/courses/rob-128/badges", "badge": null },
+    { "title": "Tutor.com", "href": "/courses/rob-128/tutor", "badge": null },
+    { "title": "Navigate", "href": "/courses/rob-128/navigate", "badge": null },
+    { "title": "View Attendance", "href": "/courses/rob-128/attendance", "badge": null },
+    { "title": "Notebook", "href": "/courses/rob-128/notebook", "badge": null }
+  ],
+  "announcements": [],
+  "modules": [
+    {
+      "id": "mod_begin",
+      "title": "Begin Here!",
+      "expanded": true,
+      "items": [
+        {
+          "id": "item_start",
+          "title": "Start Your Course Here",
+          "type": "page",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "id": "mod_info",
+      "title": "Course Information",
+      "expanded": true,
+      "items": [
+        {
+          "id": "item_welcome",
+          "title": "Instructor Welcome",
+          "type": "page",
+          "href": "#"
+        },
+        {
+          "id": "item_syllabus",
+          "title": "Course Syllabus",
+          "type": "link",
+          "href": "#"
+        },
+        {
+          "id": "item_tips",
+          "title": "Tips for Success",
+          "type": "page",
+          "href": "#"
+        },
+        {
+          "id": "item_textbook",
+          "title": "Textbook Link",
+          "type": "link",
+          "href": "#"
+        },
+        {
+          "id": "item_ally",
+          "title": "Ally Alternative Formats",
+          "type": "page",
+          "href": "#"
+        }
+      ]
+    },
+    {
+      "id": "mod_1",
+      "title": "Module 1: Introduction to PLCs",
+      "expanded": true,
+      "items": [
+        {
+          "id": "lab_1_traffic",
+          "title": "Lab 1 - Traffic light",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 5  100 pts"
+        },
+        {
+          "id": "lab_1_mixer",
+          "title": "Lab 1 - Chemical Mixer",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 5  100 pts"
+        },
+        {
+          "id": "lab_1_conveyor",
+          "title": "Lab 1 - Box Packing Conveyor",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 5  100 pts"
+        },
+        {
+          "id": "lab_1_carwash",
+          "title": "Lab1 - Car Wash",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 5  100 pts"
+        }
+      ]
+    },
+    {
+      "id": "mod_2",
+      "title": "Module 2: Basic Ladder Logic",
+      "expanded": true,
+      "items": [
+        {
+          "id": "lab_2_math",
+          "title": "Lab 2 - MATH",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 6  100 pts"
+        },
+        {
+          "id": "lab_2_move",
+          "title": "Lab 2 - MOVE AND COMPARE",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 6  100 pts"
+        },
+        {
+          "id": "lab_2_a",
+          "title": "Lab 2 - A",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 12  100 pts"
+        },
+        {
+          "id": "lab_2_b",
+          "title": "Lab 2 - B",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 12  100 pts"
+        },
+        {
+          "id": "lab_2_escalator",
+          "title": "Lab 2 - Escalator",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 12  100 pts"
+        }
+      ]
+    },
+    {
+      "id": "mod_3",
+      "title": "Module 3: PLC Memory",
+      "expanded": true,
+      "items": [
+        {
+          "id": "lab_3_parking",
+          "title": "Lab 3 - Parking Garage",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 13  100 pts"
+        },
+        {
+          "id": "lab_3_vending",
+          "title": "Lab 3 - Vending Machine Credit",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 13  100 pts"
+        },
+        {
+          "id": "lab_3_fuel",
+          "title": "Lab 3 - Fuel Pump",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 13  100 pts"
+        }
+      ]
+    },
+    {
+      "id": "mod_4",
+      "title": "Module 4: Input/Output Wiring",
+      "expanded": true,
+      "items": [
+        {
+          "id": "lab_4_escalator_parking",
+          "title": "Lab 4 - Escalator and Parking Garage",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 19  100 pts"
+        },
+        {
+          "id": "lab_4_vending_fuel",
+          "title": "Lab 4 - Vending Machine Credit and Fuel Pump",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 19  100 pts"
+        },
+        {
+          "id": "lab_4_elevator",
+          "title": "Lab 4 - Elevator",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 20  100 pts"
+        },
+        {
+          "id": "lab_5_rps",
+          "title": "Lab 5 - Rock, Paper, Scissors",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Nov 20  100 pts"
+        }
+      ]
+    },
+    {
+      "id": "mod_final",
+      "title": "Final",
+      "expanded": true,
+      "items": [
+        {
+          "id": "final_project",
+          "title": "Final Project",
+          "type": "assignment",
+          "href": "#",
+          "meta": "Dec 11  100 pts"
+        }
+      ]
+    }
+  ],
+  "todos": [],
+  "feedback": [
+    {
+      "id": "cfb_r001",
+      "title": "Lab 5 - Rock, Paper, Scissors",
+      "courseCode": "Basic PLC",
+      "scoreLabel": "95 out of 100",
+      "comment": "ccw",
+      "href": "#"
+    },
+    {
+      "id": "cfb_r002",
+      "title": "Lab 2 - Escalator",
+      "courseCode": "Basic PLC",
+      "scoreLabel": "75 out of 100",
+      "comment": "",
+      "href": "#"
+    }
+  ],
+  "gradesSummary": {
+    "totalPercent": 81.25,
+    "letterGrade": "B",
+    "weighted": true,
+    "categories": [
+      {
+        "id": "cat_assignments",
+        "name": "Assignments",
+        "percentLabel": "90.63%",
+        "pointsLabel": "1,450.00 / 1,600.00"
+      },
+      {
+        "id": "cat_assignments_old",
+        "name": "Assignments - old",
+        "percentLabel": "N/A",
+        "pointsLabel": "0.00 / 0.00"
+      },
+      {
+        "id": "cat_quizzes",
+        "name": "Quizzes",
+        "percentLabel": "N/A",
+        "pointsLabel": "0.00 / 0.00"
+      },
+      {
+        "id": "cat_labs",
+        "name": "Labs",
+        "percentLabel": "80.00%",
+        "pointsLabel": "80.00 / 100.00"
+      },
+      {
+        "id": "cat_final",
+        "name": "FinalExam",
+        "percentLabel": "75.00%",
+        "pointsLabel": "75.00 / 100.00"
+      },
+      {
+        "id": "cat_exercises",
+        "name": "Exercises",
+        "percentLabel": "N/A",
+        "pointsLabel": "0.00 / 0.00"
+      },
+      {
+        "id": "cat_workforce",
+        "name": "Workforce Readiness",
+        "percentLabel": "70.00%",
+        "pointsLabel": "70.00 / 100.00"
+      }
+    ],
+    "weightGroups": [
+      { "id": "wg_assignments", "name": "Assignments", "weightPercent": 40 },
+      { "id": "wg_assignments_old", "name": "Assignments - old", "weightPercent": 0 },
+      { "id": "wg_quizzes", "name": "Quizzes", "weightPercent": 0 },
+      { "id": "wg_labs", "name": "Labs", "weightPercent": 20 },
+      { "id": "wg_final", "name": "FinalExam", "weightPercent": 20 },
+      { "id": "wg_exercises", "name": "Exercises", "weightPercent": 0 },
+      { "id": "wg_workforce", "name": "Workforce Readiness", "weightPercent": 20 }
+    ]
+  },
+  "grades": [
+    {
+      "id": "grade_r001",
+      "name": "Lab 1 - Chemical Mixer",
+      "category": "Assignments",
+      "due": "Nov 5 by 11:59pm",
+      "submitted": "Nov 5 at 3:20pm",
+      "status": null,
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r002",
+      "name": "Lab 1 - Traffic light",
+      "category": "Assignments",
+      "due": "Nov 5 by 11:59pm",
+      "submitted": "Nov 5 at 4:05pm",
+      "status": null,
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r003",
+      "name": "Lab 1 - Car Wash",
+      "category": "Assignments",
+      "due": "Nov 5 by 11:59pm",
+      "submitted": "Nov 9 at 2:14pm",
+      "status": "late",
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r004",
+      "name": "Lab 1 - Box Packing Conveyor",
+      "category": "Assignments",
+      "due": "Nov 5 by 11:59pm",
+      "submitted": "Nov 5 at 8:40pm",
+      "status": null,
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r005",
+      "name": "Lab 2 - MATH",
+      "category": "Assignments",
+      "due": "Nov 6 by 11:59pm",
+      "submitted": "Nov 6 at 6:12pm",
+      "status": null,
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r006",
+      "name": "Lab 2 - MOVE AND COMPARE",
+      "category": "Assignments",
+      "due": "Nov 6 by 11:59pm",
+      "submitted": "Nov 11 at 9:30am",
+      "status": "late",
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r007",
+      "name": "Lab 2 - A",
+      "category": "Assignments",
+      "due": "Nov 12 by 4pm",
+      "submitted": "Dec 4 at 1:05pm",
+      "status": "late",
+      "score": 100,
+      "pointsPossible": 100,
+      "comments": 0
+    },
+    {
+      "id": "grade_r008",
+      "name": "Lab 2 - B",
+      "category": "Assignments",
+      "due": "Nov 12 by 4pm",
+      "submitted": "Nov 12 at 3:40pm",
+      "status": null,
+      "score": 85,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r009",
+      "name": "Lab 2 - Escalator",
+      "category": "Assignments",
+      "due": "Nov 12 by 4:14pm",
+      "submitted": "Nov 12 at 4:10pm",
+      "status": null,
+      "score": 75,
+      "pointsPossible": 100,
+      "comments": 1,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r010",
+      "name": "Lab 3 - Fuel Pump",
+      "category": "Assignments",
+      "due": "Nov 13 by 11:59pm",
+      "submitted": "Nov 13 at 10:22pm",
+      "status": null,
+      "score": 80,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r011",
+      "name": "Lab 3 - Parking Garage",
+      "category": "Assignments",
+      "due": "Nov 13 by 11:59pm",
+      "submitted": "Nov 13 at 8:15pm",
+      "status": null,
+      "score": 85,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r012",
+      "name": "Lab 3 - Vending Machine Credit",
+      "category": "Assignments",
+      "due": "Nov 13 by 11:59pm",
+      "submitted": "Nov 13 at 9:50pm",
+      "status": null,
+      "score": 80,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r013",
+      "name": "Lab 4 - Escalator and Parking Garage",
+      "category": "Assignments",
+      "due": "Nov 19 by 11:59pm",
+      "submitted": "Nov 19 at 7:05pm",
+      "status": null,
+      "score": 85,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r014",
+      "name": "Lab 4 - Vending Machine Credit and Fuel Pump",
+      "category": "Assignments",
+      "due": "Nov 19 by 11:59pm",
+      "submitted": "Nov 19 at 10:40pm",
+      "status": null,
+      "score": 80,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r015",
+      "name": "Lab 4 - Elevator",
+      "category": "Assignments",
+      "due": "Nov 20 by 11:59pm",
+      "submitted": "Nov 20 at 6:18pm",
+      "status": null,
+      "score": 85,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r016",
+      "name": "Lab 5 - Rock, Paper, Scissors",
+      "category": "Assignments",
+      "due": "Nov 20 by 11:59pm",
+      "submitted": "Nov 20 at 11:40pm",
+      "status": null,
+      "score": 95,
+      "pointsPossible": 100,
+      "comments": 1,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r017",
+      "name": "Lab 1 - Groov Traffic light",
+      "category": "Labs",
+      "due": "Dec 10 by 11:59pm",
+      "submitted": "Dec 10 at 8:22pm",
+      "status": null,
+      "score": 80,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r018",
+      "name": "Final Project",
+      "category": "FinalExam",
+      "due": "Dec 11 by 11:59pm",
+      "submitted": "Dec 11 at 5:45pm",
+      "status": null,
+      "score": 75,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    },
+    {
+      "id": "grade_r019",
+      "name": "Workforce Readiness",
+      "category": "Workforce Readiness",
+      "due": "Dec 11 by 11:59pm",
+      "submitted": "Dec 11 at 3:10pm",
+      "status": null,
+      "score": 70,
+      "pointsPossible": 100,
+      "comments": 0,
+      "gradeDot": true
+    }
+  ]
+}

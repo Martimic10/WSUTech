@@ -70,16 +70,19 @@ function GradeCard({ entry }: { entry: CourseGradeEntry }) {
         </div>
         <div className="shrink-0 text-right">
           <ScoreCell entry={entry} />
-          {entry.comments > 0 && (
-            <div className="mt-1 flex items-center justify-end gap-1.5">
+          <div className="mt-1 flex items-center justify-end gap-1.5">
+            {entry.comments > 0 && (
               <span className="relative rounded p-1 text-[#0374B5]">
                 <MessageSquare className="size-4" strokeWidth={1.75} />
                 <span className="absolute -top-0.5 -right-0.5 flex h-3.5 min-w-3.5 items-center justify-center rounded-full bg-[#0374B5] px-0.5 text-[9px] font-bold text-white">
                   {entry.comments}
                 </span>
               </span>
-            </div>
-          )}
+            )}
+            {(entry.gradeDot || entry.comments > 0) && (
+              <span className="size-2.5 rounded-full bg-[#0374B5]" />
+            )}
+          </div>
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#6b7780]">
@@ -284,7 +287,7 @@ export function CourseGrades({ course, student }: CourseGradesProps) {
                               </span>
                             </button>
                           )}
-                          {entry.comments > 0 && (
+                          {(entry.gradeDot || entry.comments > 0) && (
                             <span className="size-2.5 rounded-full bg-[#0374B5]" />
                           )}
                         </div>
@@ -345,7 +348,7 @@ export function CourseGrades({ course, student }: CourseGradesProps) {
         )}
       </div>
 
-      <aside className="w-full shrink-0 border-t border-[#e8eaec] px-3 py-4 sm:px-4 md:px-6 lg:w-[260px] lg:border-t-0 lg:border-l">
+      <aside className="w-full shrink-0 border-t border-[#e8eaec] px-3 py-4 sm:px-4 md:px-6 lg:w-[280px] lg:border-t-0 lg:border-l">
         <p className="text-lg font-bold text-[#2d3b45]">
           Total: {course.gradesSummary.totalPercent.toFixed(2)}% (
           {course.gradesSummary.letterGrade})
@@ -356,11 +359,35 @@ export function CourseGrades({ course, student }: CourseGradesProps) {
         >
           Show All Details
         </button>
-        <p className="mt-4 text-sm text-[#2d3b45]">
-          {course.gradesSummary.weighted
-            ? "Course assignments are weighted."
-            : "Course assignments are not weighted."}
-        </p>
+        {course.gradesSummary.weighted &&
+        course.gradesSummary.weightGroups?.length ? (
+          <div className="mt-4">
+            <p className="text-sm font-semibold text-[#2d3b45]">
+              Assignments are weighted by group:
+            </p>
+            <ul className="mt-2 space-y-1.5 text-sm text-[#2d3b45]">
+              {course.gradesSummary.weightGroups.map((group) => (
+                <li
+                  key={group.id}
+                  className="flex items-baseline justify-between gap-3"
+                >
+                  <span>{group.name}</span>
+                  <span className="shrink-0 tabular-nums text-[#6b7780]">
+                    {group.weightPercent}%
+                  </span>
+                </li>
+              ))}
+              <li className="flex items-baseline justify-between gap-3 border-t border-[#e8eaec] pt-1.5 font-semibold">
+                <span>Total</span>
+                <span className="shrink-0 tabular-nums">100%</span>
+              </li>
+            </ul>
+          </div>
+        ) : (
+          <p className="mt-4 text-sm text-[#2d3b45]">
+            Course assignments are not weighted.
+          </p>
+        )}
         <label className="mt-4 flex cursor-pointer items-start gap-2.5 text-sm text-[#2d3b45]">
           <input
             type="checkbox"

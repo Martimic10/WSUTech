@@ -5,7 +5,7 @@ import { AppShell } from "@/components/layout/app-shell";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider } from "@/hooks/use-sidebar";
-import { getCurrentUser, getNavigation } from "@/lib/data";
+import { getCourseMenu, getCurrentUser, getNavigation } from "@/lib/data";
 
 import "./globals.css";
 
@@ -27,9 +27,13 @@ export const metadata: Metadata = {
   description:
     "A modern student portal for courses, assignments, grades, and campus life.",
   icons: {
-    icon: [{ url: "/WSUTech-logo.png", type: "image/png", sizes: "any" }],
-    shortcut: "/WSUTech-logo.png",
-    apple: [{ url: "/WSUTech-logo.png", type: "image/png" }],
+    icon: [
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-16.png", type: "image/png", sizes: "16x16" },
+      { url: "/Wsutech-logo.png", type: "image/png", sizes: "any" },
+    ],
+    shortcut: "/favicon-32.png",
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
   },
 };
 
@@ -46,13 +50,16 @@ export default function RootLayout({
 }>) {
   const navigation = getNavigation();
   const user = getCurrentUser();
+  const courses = getCourseMenu();
 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="icon" href="/WSUTech-logo.png" type="image/png" />
-        <link rel="shortcut icon" href="/WSUTech-logo.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/WSUTech-logo.png" />
+        <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+        <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+        <link rel="icon" href="/Wsutech-logo.png" type="image/png" sizes="any" />
+        <link rel="shortcut icon" href="/favicon-32.png" type="image/png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
       </head>
       <body
         className={`${geistSans.variable} ${geistMono.variable} min-h-dvh font-sans antialiased`}
@@ -65,7 +72,7 @@ export default function RootLayout({
         >
           <TooltipProvider delay={200}>
             <SidebarProvider>
-              <AppShell mainNav={navigation.main} user={user}>
+              <AppShell mainNav={navigation.main} user={user} courses={courses}>
                 {children}
               </AppShell>
             </SidebarProvider>

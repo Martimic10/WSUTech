@@ -15,12 +15,15 @@ type SidebarContextValue = {
   collapsed: boolean;
   mobileOpen: boolean;
   accountOpen: boolean;
+  coursesOpen: boolean;
   toggleCollapsed: () => void;
   setCollapsed: (value: boolean) => void;
   setMobileOpen: (value: boolean) => void;
   toggleMobileOpen: () => void;
   setAccountOpen: (value: boolean) => void;
   toggleAccountOpen: () => void;
+  setCoursesOpen: (value: boolean) => void;
+  toggleCoursesOpen: () => void;
 };
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
@@ -28,7 +31,8 @@ const SidebarContext = createContext<SidebarContextValue | null>(null);
 export function SidebarProvider({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsedState] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountOpen, setAccountOpenState] = useState(false);
+  const [coursesOpen, setCoursesOpenState] = useState(false);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -56,8 +60,38 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
     setMobileOpen((prev) => !prev);
   }, []);
 
+  const setAccountOpen = useCallback((value: boolean) => {
+    setAccountOpenState(value);
+    if (value) {
+      setCoursesOpenState(false);
+    }
+  }, []);
+
   const toggleAccountOpen = useCallback(() => {
-    setAccountOpen((prev) => !prev);
+    setAccountOpenState((prev) => {
+      const next = !prev;
+      if (next) {
+        setCoursesOpenState(false);
+      }
+      return next;
+    });
+  }, []);
+
+  const setCoursesOpen = useCallback((value: boolean) => {
+    setCoursesOpenState(value);
+    if (value) {
+      setAccountOpenState(false);
+    }
+  }, []);
+
+  const toggleCoursesOpen = useCallback(() => {
+    setCoursesOpenState((prev) => {
+      const next = !prev;
+      if (next) {
+        setAccountOpenState(false);
+      }
+      return next;
+    });
   }, []);
 
   return (
@@ -66,12 +100,15 @@ export function SidebarProvider({ children }: { children: ReactNode }) {
         collapsed: hydrated ? collapsed : false,
         mobileOpen,
         accountOpen,
+        coursesOpen,
         toggleCollapsed,
         setCollapsed,
         setMobileOpen,
         toggleMobileOpen,
         setAccountOpen,
         toggleAccountOpen,
+        setCoursesOpen,
+        toggleCoursesOpen,
       }}
     >
       {children}

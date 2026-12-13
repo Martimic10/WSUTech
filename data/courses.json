@@ -1,43 +1,47 @@
 [
   {
     "id": "course_001",
-    "name": "HIS-120-001-30091",
-    "subtitle": "United States since 1865",
-    "detail": "Summer 2026",
-    "color": "#C6007E",
+    "name": "ROB-128-001-13111",
+    "subtitle": "Basic PLC",
+    "detail": "Fall 2026",
+    "color": "#E11D48",
     "thumbnail": "/wsutech-thumbnail.png",
-    "announcements": 3,
-    "href": "/courses/his-120"
-  },
-  {
-    "id": "course_007",
-    "name": "POLS-101-001-30142",
-    "subtitle": "American Government",
-    "detail": "Summer 2026",
-    "color": "#0374B5",
-    "thumbnail": "/wsutech-thumbnail.png",
-    "announcements": 0,
-    "href": "/courses/pols-101"
+    "announcements": null,
+    "href": "/courses/rob-128",
+    "showOnDashboard": true
   },
   {
     "id": "course_002",
     "name": "Passport to Canvas (Student Training)",
     "subtitle": "Passport to Canvas (Student Training)",
     "detail": "",
-    "color": "#00819D",
+    "color": "#0374B5",
     "thumbnail": "/passport-to-canvas.png",
     "announcements": null,
-    "href": "/courses/passport"
+    "href": "/courses/passport",
+    "showOnDashboard": true
   },
   {
     "id": "course_003",
-    "name": "Sexual Violence, Dating Violence, Stalking and Sexual Harassment",
-    "subtitle": "Sexual Violence, Dating Violence, Stalking and Sexual Harassment",
+    "name": "Sexual Violence, Dating Violence, Domestic Violence, and Stalking Prevention",
+    "subtitle": "Sexual Violence, Dating Violence, Domestic Violence, and Stalking Prevention",
     "detail": "",
     "color": "#2D6A4F",
     "thumbnail": "/wsutech-thumbnail.png",
     "announcements": null,
-    "href": "/courses/prevention"
+    "href": "/courses/prevention",
+    "showOnDashboard": true
+  },
+  {
+    "id": "course_007",
+    "name": "Tech Financial Hub",
+    "subtitle": "Tech Financial Hub",
+    "detail": "",
+    "color": "#0374B5",
+    "thumbnail": "/wsutech-thumbnail.png",
+    "announcements": null,
+    "href": "/courses/financial-hub",
+    "showOnDashboard": false
   },
   {
     "id": "course_004",
@@ -47,7 +51,8 @@
     "color": "#2D6A4F",
     "thumbnail": "/tutoring-hub.png",
     "announcements": null,
-    "href": "/courses/tutoring-hub"
+    "href": "/courses/tutoring-hub",
+    "showOnDashboard": true
   },
   {
     "id": "course_005",
@@ -56,17 +61,19 @@
     "detail": "",
     "color": "#0374B5",
     "thumbnail": "/library.png",
-    "announcements": 0,
-    "href": "/courses/virtual-library"
+    "announcements": 3,
+    "href": "/courses/virtual-library",
+    "showOnDashboard": true
   },
   {
     "id": "course_006",
     "name": "WSU Tech Career Services Hub",
     "subtitle": "WSU Tech Career Services Hub",
     "detail": "",
-    "color": "#2D3B45",
+    "color": "#6B7780",
     "thumbnail": "/career-services.png",
-    "announcements": 2,
-    "href": "/courses/career-services"
+    "announcements": 1,
+    "href": "/courses/career-services",
+    "showOnDashboard": true
   }
 ]

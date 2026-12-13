@@ -19,6 +19,11 @@ type CourseModulesProps = {
   modules: CourseModule[];
   showCollapseToggle?: boolean;
   title?: string;
+  /**
+   * Parent-controlled expand state.
+   * null/undefined = use each module's own `expanded` flag.
+   */
+  allExpanded?: boolean | null;
 };
 
 function ModuleItemIcon({ type }: { type: CourseModuleItem["type"] }) {
@@ -140,12 +145,15 @@ export function CourseModules({
   modules,
   showCollapseToggle = true,
   title,
+  allExpanded: allExpandedProp,
 }: CourseModulesProps) {
-  const [allExpanded, setAllExpanded] = useState(true);
+  const [allExpandedState, setAllExpanded] = useState(true);
+  const controlled = allExpandedProp !== undefined;
+  const showHeader = Boolean(title) || (showCollapseToggle && !controlled);
 
   return (
     <div className="space-y-3">
-      {(title || showCollapseToggle) && (
+      {showHeader && (
         <div className="mb-1 flex items-start justify-between gap-4">
           {title ? (
             <h1 className="text-xl font-bold tracking-tight text-[#2d3b45] sm:text-2xl">
@@ -154,25 +162,35 @@ export function CourseModules({
           ) : (
             <span />
           )}
-          {showCollapseToggle ? (
+          {showCollapseToggle && !controlled ? (
             <button
               type="button"
               onClick={() => setAllExpanded((prev) => !prev)}
               className="shrink-0 rounded-md border border-[#c7cdd1] bg-white px-3 py-1.5 text-sm font-medium text-[#2d3b45] transition-colors hover:bg-[#f5f5f5]"
             >
-              {allExpanded ? "Collapse All" : "Expand All"}
+              {allExpandedState ? "Collapse All" : "Expand All"}
             </button>
           ) : null}
         </div>
       )}
 
-      {modules.map((module) => (
-        <ModuleSection
-          key={`${module.id}-${allExpanded}`}
-          module={module}
-          defaultExpanded={allExpanded ? module.expanded : false}
-        />
-      ))}
+      {modules.map((module) => {
+        const defaultExpanded = controlled
+          ? allExpandedProp === null
+            ? module.expanded
+            : Boolean(allExpandedProp)
+          : allExpandedState
+            ? module.expanded
+            : false;
+
+        return (
+          <ModuleSection
+            key={`${module.id}-${String(allExpandedProp)}-${allExpandedState}`}
+            module={module}
+            defaultExpanded={defaultExpanded}
+          />
+        );
+      })}
     </div>
   );
 }

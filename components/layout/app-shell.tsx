@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 
 import { AccountPanel, AccountTray } from "@/components/layout/account-tray";
+import { CoursesPanel, CoursesTray } from "@/components/layout/courses-tray";
 import { MobileNavTrigger, Sidebar } from "@/components/layout/sidebar";
 import {
   Sheet,
@@ -15,18 +16,25 @@ import {
 } from "@/components/ui/sheet";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { useSidebar } from "@/hooks/use-sidebar";
-import type { NavItem, User } from "@/types";
+import type { Course, NavItem, User } from "@/types";
 
 type AppShellProps = {
   children: ReactNode;
   mainNav: NavItem[];
   user: User;
+  courses: Course[];
 };
 
-export function AppShell({ children, mainNav, user }: AppShellProps) {
+export function AppShell({ children, mainNav, user, courses }: AppShellProps) {
   const pathname = usePathname();
-  const { mobileOpen, setMobileOpen, accountOpen, setAccountOpen } =
-    useSidebar();
+  const {
+    mobileOpen,
+    setMobileOpen,
+    accountOpen,
+    setAccountOpen,
+    coursesOpen,
+    setCoursesOpen,
+  } = useSidebar();
   const isDesktop = useMediaQuery("(min-width: 768px)");
   const isCourseRoute = pathname.startsWith("/courses/");
 
@@ -41,6 +49,7 @@ export function AppShell({ children, mainNav, user }: AppShellProps) {
       <div className="relative z-40 hidden h-full shrink-0 md:flex">
         <Sidebar mainNav={mainNav} />
         <AccountTray user={user} />
+        <CoursesTray courses={courses} />
       </div>
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
@@ -71,6 +80,23 @@ export function AppShell({ children, mainNav, user }: AppShellProps) {
             <SheetDescription>Account settings and profile</SheetDescription>
           </SheetHeader>
           <AccountPanel user={user} />
+        </SheetContent>
+      </Sheet>
+
+      <Sheet
+        open={!isDesktop && coursesOpen}
+        onOpenChange={(open) => setCoursesOpen(open)}
+      >
+        <SheetContent
+          side="left"
+          showCloseButton={false}
+          className="gap-0 overflow-hidden border-0 p-0 shadow-[4px_0_24px_rgba(0,0,0,0.18)] data-[side=left]:w-[min(100vw,340px)] data-[side=left]:max-w-[340px]"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Courses</SheetTitle>
+            <SheetDescription>Your enrolled courses</SheetDescription>
+          </SheetHeader>
+          <CoursesPanel courses={courses} />
         </SheetContent>
       </Sheet>
 

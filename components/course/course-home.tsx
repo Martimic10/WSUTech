@@ -2,6 +2,7 @@
 
 import { User } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 
 import { CourseModules } from "@/components/course/course-modules";
 import type { CourseAnnouncement, CourseModule } from "@/types";
@@ -39,23 +40,41 @@ function AnnouncementRow({ item }: { item: CourseAnnouncement }) {
 }
 
 export function CourseHome({ announcements, modules }: CourseHomeProps) {
+  // null = use each module's default expanded flag (matches Canvas first load)
+  const [allExpanded, setAllExpanded] = useState<boolean | null>(null);
+
   return (
-    <div className="min-w-0 flex-1 space-y-8">
+    <div className="min-w-0 flex-1 space-y-6">
       <section>
-        <div className="mb-1 flex items-start justify-between gap-4">
+        <div className="mb-3 flex items-start justify-between gap-4">
           <h1 className="text-xl font-bold tracking-tight text-[#2d3b45] sm:text-2xl">
             Recent Announcements
           </h1>
+          <button
+            type="button"
+            onClick={() =>
+              setAllExpanded((prev) => (prev === false ? true : false))
+            }
+            className="shrink-0 rounded-md border border-[#c7cdd1] bg-[#f5f5f5] px-3 py-1.5 text-sm font-medium text-[#2d3b45] transition-colors hover:bg-[#ebebeb]"
+          >
+            {allExpanded === false ? "Expand All" : "Collapse All"}
+          </button>
         </div>
-        <div>
-          {announcements.map((item) => (
-            <AnnouncementRow key={item.id} item={item} />
-          ))}
-        </div>
+        {announcements.length > 0 ? (
+          <div>
+            {announcements.map((item) => (
+              <AnnouncementRow key={item.id} item={item} />
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <section>
-        <CourseModules modules={modules} showCollapseToggle />
+        <CourseModules
+          modules={modules}
+          showCollapseToggle={false}
+          allExpanded={allExpanded}
+        />
       </section>
     </div>
   );

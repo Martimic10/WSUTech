@@ -1,6 +1,7 @@
 import courses from "@/data/courses.json";
 import his120 from "@/data/courses/his-120.json";
 import pols101 from "@/data/courses/pols-101.json";
+import rob128 from "@/data/courses/rob-128.json";
 import feedback from "@/data/feedback.json";
 import navigation from "@/data/navigation.json";
 import notifications from "@/data/notifications.json";
@@ -17,6 +18,7 @@ import type {
 } from "@/types";
 
 const courseDetails: Record<string, CourseDetail> = {
+  "rob-128": rob128 as CourseDetail,
   "his-120": his120 as CourseDetail,
   "pols-101": pols101 as CourseDetail,
 };
@@ -34,6 +36,12 @@ export function getNotifications(): Notification[] {
 }
 
 export function getCourses(): Course[] {
+  return (courses as Course[]).filter(
+    (course) => course.showOnDashboard !== false
+  );
+}
+
+export function getCourseMenu(): Course[] {
   return courses as Course[];
 }
 

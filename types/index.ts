@@ -33,6 +33,8 @@ export type Course = {
   /** null hides the announcements control; 0 shows icon without a badge */
   announcements: number | null;
   href: string;
+  /** When false, course appears in the Courses tray but not the dashboard grid */
+  showOnDashboard?: boolean;
 };
 
 export type CourseNavItem = {
@@ -70,7 +72,7 @@ export type CourseModule = {
 export type CourseGradeEntry = {
   id: string;
   name: string;
-  category: "Discussion" | "Assignment" | "Quiz" | "Exam";
+  category: string;
   due: string;
   submitted: string | null;
   status: "late" | "missing" | "excused" | null;
@@ -79,6 +81,8 @@ export type CourseGradeEntry = {
   comments: number;
   /** When true and score is null, show submission icon instead of a dash */
   awaitingGrade?: boolean;
+  /** Canvas-style unread grade indicator (blue dot) */
+  gradeDot?: boolean;
 };
 
 export type CourseGradeCategory = {
@@ -88,12 +92,19 @@ export type CourseGradeCategory = {
   pointsLabel: string;
 };
 
+export type CourseGradeWeightGroup = {
+  id: string;
+  name: string;
+  weightPercent: number;
+};
+
 export type CourseGradesSummary = {
   totalPercent: number;
   letterGrade: string;
   weighted: boolean;
   totalPointsLabel?: string;
   categories?: CourseGradeCategory[];
+  weightGroups?: CourseGradeWeightGroup[];
 };
 
 export type CourseDetail = {

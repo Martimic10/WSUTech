@@ -25,7 +25,7 @@ export function CourseNav({
   return (
     <aside
       className={cn(
-        "flex h-full w-[200px] shrink-0 flex-col border-r border-[#e8eaec] bg-white",
+        "flex h-full w-[200px] shrink-0 flex-col bg-white",
         className
       )}
     >

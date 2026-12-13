@@ -6,7 +6,7 @@ import {
   CheckCircle2,
   FileText,
   Megaphone,
-  Radio,
+  ChartNoAxesColumn,
   X,
 } from "lucide-react";
 import Link from "next/link";
@@ -20,7 +20,7 @@ type CourseAsideProps = {
 };
 
 const ACTION_BUTTONS = [
-  { label: "View Course Stream", icon: Radio },
+  { label: "View Course Stream", icon: ChartNoAxesColumn },
   { label: "View Course Calendar", icon: CalendarDays },
   { label: "View Course Notifications", icon: Bell },
 ] as const;
@@ -99,9 +99,11 @@ export function CourseAside({ todos, feedback }: CourseAsideProps) {
                 </Link>
                 <p className="mt-0.5 text-xs text-[#6b7780]">{item.courseCode}</p>
                 <p className="text-xs text-[#6b7780]">{item.scoreLabel}</p>
-                <p className="mt-1 text-xs italic text-[#6b7780]">
-                  &ldquo;{item.comment}&rdquo;
-                </p>
+                {item.comment ? (
+                  <p className="mt-1 text-xs italic text-[#6b7780]">
+                    &ldquo;{item.comment}&rdquo;
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}

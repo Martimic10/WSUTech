@@ -44,37 +44,40 @@ export function CourseShell({
 
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-white">
-      <div className="flex h-12 shrink-0 items-center gap-1.5 border-b border-[#e8eaec] px-2 sm:gap-2 sm:px-3 md:px-4">
+      <div className="flex h-14 shrink-0 items-center gap-2 border-b border-[#e8eaec] px-3 md:px-4">
         <MobileNavTrigger />
         <Button
           variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="size-9 text-[#0374B5] hover:bg-[#eef6fb] hover:text-[#025e92] lg:hidden"
           onClick={() => setNavOpen(true)}
           aria-label="Open course navigation"
         >
-          <Menu className="size-5" />
+          <Menu className="size-6" strokeWidth={2} />
         </Button>
         <nav
           aria-label="Breadcrumb"
-          className="flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-sm"
+          className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-[1.0625rem] leading-snug"
         >
           {breadcrumbs.map((crumb, index) => {
             const isLast = index === breadcrumbs.length - 1;
             return (
               <span
                 key={`${crumb.label}-${index}`}
-                className="flex min-w-0 items-center gap-1.5"
+                className="flex min-w-0 items-center gap-2"
               >
                 {index > 0 && (
-                  <span className="shrink-0 text-[#6b7780]" aria-hidden>
+                  <span
+                    className="shrink-0 text-[1.0625rem] font-normal text-[#6b7780]"
+                    aria-hidden
+                  >
                     &gt;
                   </span>
                 )}
                 {crumb.href && !isLast ? (
                   <Link
                     href={crumb.href}
-                    className="truncate font-medium text-[#0374B5] hover:underline"
+                    className="truncate font-normal text-[#0374B5] hover:underline"
                   >
                     {crumb.label}
                   </Link>
@@ -82,8 +85,8 @@ export function CourseShell({
                   <span
                     className={
                       isLast
-                        ? "truncate text-[#2d3b45]"
-                        : "truncate font-medium text-[#0374B5]"
+                        ? "truncate font-normal text-[#2d3b45]"
+                        : "truncate font-normal text-[#0374B5]"
                     }
                   >
                     {crumb.label}

@@ -84,9 +84,11 @@ export function DashboardAside({ todos, feedback }: DashboardAsideProps) {
                   {item.courseCode}
                 </p>
                 <p className="text-xs text-muted-foreground">{item.scoreLabel}</p>
-                <p className="mt-1 text-xs italic text-muted-foreground">
-                  &ldquo;{item.comment}&rdquo;
-                </p>
+                {item.comment ? (
+                  <p className="mt-1 text-xs italic text-muted-foreground">
+                    &ldquo;{item.comment}&rdquo;
+                  </p>
+                ) : null}
               </div>
             </li>
           ))}

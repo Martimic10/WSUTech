@@ -23,18 +23,19 @@
     {
       "title": "Inbox",
       "href": "/inbox",
-      "icon": "Inbox"
+      "icon": "Inbox",
+      "badge": 5
     },
     {
       "title": "History",
       "href": "/history",
-      "icon": "History",
-      "badge": 5
+      "icon": "History"
     },
     {
       "title": "Help",
       "href": "/help",
-      "icon": "CircleHelp"
+      "icon": "CircleHelp",
+      "badge": 4
     }
   ]
 }
